@@ -53,7 +53,6 @@
 ### **Backend & Database**
 
 <img src="https://img.shields.io/badge/Supabase-2.0-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white">
-<img src="https://img.shields.io/badge/PostgreSQL-15-336791?style=for-the-badge&logo=postgresql&logoColor=white">
 
 ### **UI Components & Libraries**
 
