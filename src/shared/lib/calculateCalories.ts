@@ -1,5 +1,5 @@
-import MealPlanData from '@/components/todaysmeal/types/MealPlanData';
-import NutritionRecommendation from '@/components/todaysmeal/types/NutritionRecommendation';
+import MealPlanData from '@/features/todaysmeal/model/types/MealPlanData';
+import NutritionRecommendation from '@/features/todaysmeal/model/types/NutritionRecommendation';
 
 export const calculateCalories = (data: MealPlanData): NutritionRecommendation | string => {
   const { height, weight, age, gender, activity, goal } = data;

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import TodaysmealOption from '../todaysmeal-option/TodaysmealOption';
-import { SelectedFoods } from '../types/MealPlanData';
+import { SelectedFoods } from '../../model/types/MealPlanData';
 import PreviousButton from '../buttons/PreviousButton';
 import NextButton from '../buttons/NextButton';
 import { foodOptions } from '@/shared/constants';

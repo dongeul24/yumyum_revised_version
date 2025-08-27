@@ -1,8 +1,8 @@
 import { useQueries } from '@tanstack/react-query';
 import fetchNutritionData from '@/shared/utils/todaysmeal/nutritionApi';
 import FoodNutrition from '@/shared/types/FoodNutrition';
-import { SelectedFoods } from '@/components/todaysmeal/types/MealPlanData';
-import Recommend from '@/components/todaysmeal/types/Recommend';
+import { SelectedFoods } from '@/features/todaysmeal/model/types/MealPlanData';
+import Recommend from '@/features/todaysmeal/model/types/Recommend';
 
 const useRecommend = (preferredFoods: SelectedFoods, recommendedCalories: number) => {
   const mealKeys = Object.keys(preferredFoods); //meal 키들만 모음. 즉, 아침, 점심, 저녁
