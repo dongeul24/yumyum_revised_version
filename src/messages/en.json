@@ -1,0 +1,162 @@
+{
+  "home": {
+    "main": {
+      "title1": "One meal of the day,",
+      "title2": "For tomorrow's health",
+      "subtitle-first1": "When a delicious meal piles up,",
+      "subtitle-first2": "A better tomorrow begins!",
+      "subtitle-second1": "Through recommended diet and nutritional analysis",
+      "subtitle-second2": "Plan and document your healthy life.",
+      "search": "Check out the nutritional content of various foods!"
+    },
+    "search": {
+      "title": "Food Search",
+      "placeholder": "Please enter the name of the food.",
+      "foodlist": {
+        "default": "Check out the nutritional content of various foods",
+        "no-food": "The food data you are looking for does not exist.",
+        "error": "An error occurred while searching.",
+        "retry": "Try again",
+        "retry-word": "Please try a different search term.",
+        "no-result": "No search results found.",
+        "more-result": "Loading more results...",
+        "all-results": "All search results have been retrieved.",
+        "searching": "Searching..."
+      }
+    }
+  },
+  "header": {
+    "menu": {
+      "calendar": "My Diet Calendar",
+      "mealplan": "Today's menu",
+      "menu": "Menu"
+    },
+    "mypage": "My Page",
+    "login": "Log in",
+    "logout": "Log out",
+    "account": "Account",
+    "lang": "Select language"
+  },
+  "mealplanner": {
+    "step0": {
+      "subtitle": "We recommend a personalized diet based on your dietary management goals and basal/active metabolic rate.",
+      "button": "Get today's meal recommendations",
+      "title": "What should I eat today?"
+    },
+    "step1": {
+      "title": "Please tell me your goal.",
+      "description": "Your recommended daily calorie intake will vary depending on your ultimate weight goal.",
+      "lose1": "guaranteed weight loss",
+      "lose2": "moderate weight loss",
+      "stay": "Maintaining weight",
+      "gain1": "Moderate weight gain",
+      "gain2": "Significant weight gain"
+    },
+    "step2": {
+      "title": "Please tell us which meals you would like to receive recommendations for. (Multiple choices allowed)",
+      "description": "The diet is recommended based on calories divided into three meals per day.",
+      "breakfast": "morning",
+      "lunch": "lunch",
+      "dinner": "dinner"
+    },
+    "step3": {
+      "title": "Please enter your height and weight.",
+      "description": "We need your height and weight information to calculate your basal metabolic rate.",
+      "height-placeholder": "Please enter your key.",
+      "height-min": "Height must be at least 60cm.",
+      "height-max": "Height must be less than 300cm.",
+      "weight-placeholder": "Please enter your weight.",
+      "weight-min": "Weight must be at least 5kg.",
+      "weight-max": "Weight must be less than 700kg.",
+      "height": "height",
+      "weight": "weight"
+    },
+    "step4": {
+      "title": "Please enter your gender and age.",
+      "description": "To calculate your Basal Metabolic Rate, we need your gender and age information.",
+      "age-placeholder": "Please enter your age",
+      "age-min": "Must be at least 10 years old.",
+      "age-max": "Age must be under 130 years old.",
+      "age": "Age (years)",
+      "male": "male",
+      "female": "female"
+    },
+    "step5": {
+      "activity-1": "Little activity, no exercise",
+      "activity-2": "Light exercise (1-3 times a week)",
+      "activity-3": "Above average activity (3-5 times a week)",
+      "activity-4": "Active & large-scale activities (6-7 times a week)",
+      "activity-5": "Athletes & those who do high intensity exercise",
+      "title": "Please tell me your daily activity level.",
+      "description": "We need information to calculate activity metabolism based on exercise volume."
+    },
+    "main-01": "Rice",
+    "main-02": "Bread and Pastries",
+    "main-03": "Noodles and Dumplings",
+    "main-04": "Porridge and Soup",
+    "side-01-05": "Soup and Stew",
+    "side-01-06": "Stew and Hot Pot",
+    "side-01-07": "Steamed",
+    "side-01-08": "Grilled",
+    "side-01-09": "Pancake and Fritter",
+    "side-01-10": "Stir-fried",
+    "side-01-11": "Braised",
+    "side-01-12": "Fried",
+    "side-01-13": "Cooked Vegetables",
+    "side-01-14": "Fresh Salad",
+    "side-01-15": "Kimchi",
+    "side-01-16": "Pickled Seafood",
+    "side-01-17": "Pickled Vegetables",
+    "side-02-19": "Dairy and Ice Cream",
+    "side-02-20": "Beverages and Tea",
+    "side-02-22": "Fruits",
+    "side-03-09": "Pancake and Fritter",
+    "side-03-10": "Stir-fried",
+    "side-03-11": "Braised",
+    "side-03-12": "Fried",
+    "side-03-13": "Cooked Vegetables",
+    "side-03-14": "Fresh Salad",
+    "side-03-15": "Kimchi",
+    "side-03-16": "Pickled Seafood",
+    "side-03-17": "Pickled Vegetables",
+    "side-04-09": "Pancake and Fritter",
+    "side-04-10": "Stir-fried",
+    "side-04-11": "Braised",
+    "side-04-12": "Fried",
+    "side-04-13": "Cooked Vegetables",
+    "side-04-14": "Fresh Salad",
+    "side-04-15": "Kimchi",
+    "side-04-16": "Pickled Seafood",
+    "side-04-17": "Pickled Vegetables",
+    "step6": {
+      "title": "Please select what type of food you would like to eat for each meal you selected above.",
+      "description": "Please select one main menu (main dish) and one side menu (side dish/banchan).",
+      "sidedish": "Side dish/choice"
+    },
+    "step7": {
+      "loading": "Preparing a healthy and delicious meal...",
+      "data-fail": "Failed to fetch data.",
+      "retry": "Please try again.",
+      "description1": "How about eating like this today??",
+      "description2": "Based on the information you entered above, the recommended daily calorie and carbohydrate intake has been calculated.",
+      "description3": "This recommended diet is based on recommended calories.",
+      "description4": "If you would like to see detailed information about an exact food, please click on it.",
+      "description5": "If you would like to return to the home page, please click below",
+      "home": "Home",
+      "button": "Please press the button.",
+      "description6": "If you would like to receive further dietary recommendations based on your diagnosis, please fill out the form below.",
+      "regenerate": "Regeneration",
+      "button-comment": "Please click the button. (All created diets will disappear when you refresh and you will be taken to the first page.)",
+      "recommend-meal": "Recommended diet",
+      "no-menu": "There is no main menu.",
+      "sidemenu": "Side Menu:",
+      "no-sidemenu": "There is no side menu.",
+      "recommend-calories": "Recommended daily calorie intake:",
+      "recommend-carbs": "Recommended daily carbohydrate intake:",
+      "recommend-protein": "Recommended daily protein intake:",
+      "recommend-fat": "Recommended daily fat intake:"
+    },
+    "previous": "Back",
+    "next": "Next"
+  }
+}

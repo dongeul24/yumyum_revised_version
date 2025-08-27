@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* 다크모드 variant 선언 */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- 디자인 토큰 ---------- */
+@theme {
+  /* 기본 색상 */
+  --color-black: oklch(0.2 0.01 270);
+  --color-white: oklch(1 0 0);
+
+  /* Grays */
+  --color-gray-50: oklch(0.985 0.006 96.79);
+  --color-gray-100: oklch(0.949 0.019 81.44);
+  --color-gray-200: oklch(0.863 0.03 83.08);
+  --color-gray-300: oklch(0.709 0.044 85.6);
+  --color-gray-400: oklch(0.54 0.05 85);
+  --color-gray-500: oklch(0.45 0.04 85);
+  --color-gray-600: oklch(0.35 0.03 85);
+  --color-gray-700: oklch(0.25 0.02 85);
+  --color-gray-800: oklch(0.18 0.01 85);
+  --color-gray-900: oklch(0.12 0.005 85);
+
+  /* Primary (원래 #7EB369 계열) */
+  --color-primary-50: oklch(0.96 0.03 150);
+  --color-primary-100: oklch(0.93 0.05 150);
+  --color-primary-200: oklch(0.87 0.07 150);
+  --color-primary-300: oklch(0.82 0.09 150);
+  --color-primary-400: oklch(0.79 0.09 150);
+  --color-primary-500: oklch(0.77 0.09 150); /* base */
+  --color-primary-600: oklch(0.58 0.1 150); /* ~ #388E3C */
+  --color-primary-700: oklch(0.45 0.1 150);
+  --color-primary-800: oklch(0.35 0.09 150);
+  --color-primary-900: oklch(0.25 0.08 150);
+
+  /* 상태 컬러 */
+  --color-success: oklch(0.7 0.2 156);
+  --color-destructive: oklch(0.63 0.25 25);
+  --color-okay: oklch(0.65 0.18 150);
+  --color-warning: oklch(0.78 0.18 60); /* #E8C468 변환 */
+
+  /* Semantic tokens */
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-black);
+
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-black);
+
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-black);
+
+  --color-primary: var(--color-primary-500);
+  --color-primary-foreground: var(--color-white);
+
+  --color-secondary: var(--color-gray-100);
+  --color-secondary-foreground: var(--color-primary);
+
+  --color-muted: var(--color-gray-200);
+  --color-muted-foreground: var(--color-gray-500);
+
+  --color-accent: var(--color-primary-500);
+  --color-accent-foreground: var(--color-white);
+
+  --color-success-foreground: var(--color-white);
+  --color-warning-foreground: var(--color-white);
+  --color-destructive-foreground: var(--color-white);
+
+  --color-border: var(--color-gray-200);
+  --color-input: var(--color-gray-100);
+  --color-ring: var(--color-primary-500);
+
+  --radius: 0.5rem;
+
+  /* 차트용 */
+  --chart-1: oklch(0.75 0.2 30);
+  --chart-2: oklch(0.7 0.25 120);
+  --chart-3: oklch(0.65 0.2 260);
+  --chart-4: oklch(0.8 0.18 60);
+  --chart-5: oklch(0.78 0.2 340);
+
+  /* 영양소별 색상 */
+  --color-carb: oklch(0.75 0.2 30); /* 탄수화물 - 주황 */
+  --color-protein: oklch(0.7 0.25 120); /* 단백질 - 초록 */
+  --color-fat: oklch(0.65 0.2 260); /* 지방 - 파랑 */
+  --color-sugar: oklch(0.8 0.18 60); /* 당류 - 노랑 */
+  --color-natrium: oklch(0.78 0.2 340); /* 나트륨 - 보라 */
+}
+
+@theme inline {
+  --font-pretendard: var(--font-pretendard);
+}
+
+/* ---------- 다크모드 ---------- */
+.dark {
+  --color-background: oklch(0.15 0.02 270);
+  --color-foreground: oklch(0.98 0 0);
+
+  --color-card: oklch(0.2 0.01 270);
+  --color-card-foreground: oklch(0.98 0 0);
+
+  --color-popover: oklch(0.2 0.01 270);
+  --color-popover-foreground: oklch(0.98 0 0);
+
+  --color-primary: oklch(0.7 0.15 150);
+  --color-primary-foreground: oklch(0.1 0.01 270);
+
+  --color-secondary: oklch(0.25 0.02 270);
+  --color-secondary-foreground: oklch(0.98 0 0);
+
+  --color-muted: oklch(0.3 0.02 270);
+  --color-muted-foreground: oklch(0.6 0.05 270);
+
+  --color-accent: oklch(0.7 0.15 150);
+  --color-accent-foreground: oklch(0.98 0 0);
+
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-warning: oklch(0.68 0.2 60); /* 다크모드용 warning */
+
+  --color-border: oklch(0.3 0.02 270);
+  --color-input: oklch(0.3 0.02 270);
+  --color-ring: oklch(0.7 0.15 150);
+
+  --chart-1: oklch(0.65 0.22 220);
+  --chart-2: oklch(0.62 0.2 120);
+  --chart-3: oklch(0.58 0.18 30);
+  --chart-4: oklch(0.68 0.2 280);
+  --chart-5: oklch(0.65 0.22 340);
+
+  --color-carb: oklch(0.65 0.22 220);
+  --color-protein: oklch(0.62 0.2 120);
+  --color-fat: oklch(0.58 0.18 30);
+  --color-sugar: oklch(0.68 0.2 280);
+  --color-natrium: oklch(0.65 0.22 340);
+}
+
+/* ---------- Global Base Styles ---------- */
+@layer base {
+  * {
+    @apply border-border;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    @apply min-h-dvh min-h-screen;
+    font-family: var(--font-pretendard, Arial, sans-serif);
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .screen-height {
+    @apply h-dvh h-screen;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .btn {
+    @apply text-primary-foreground bg-primary disabled:bg-muted disabled:text-muted-foreground rounded-md text-base font-bold transition-all hover:opacity-90 disabled:cursor-not-allowed;
+  }
+}
+
+.common-title {
+  @apply text-primary my-5 text-center text-2xl font-bold md:my-8 md:text-4xl;
+}
+
+.hide-scroll-y {
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scroll-y::-webkit-scrollbar {
+  display: none;
+}

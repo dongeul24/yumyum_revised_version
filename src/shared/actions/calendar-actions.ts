@@ -1,0 +1,282 @@
+'use server';
+
+import { Tables } from '@/shared/types/supabase';
+import { createClient } from '../utils/supabase/server';
+import { NutrientsJson } from '@/shared/types/NutrientsJson';
+import { FoodTagDataType } from '@/shared/types/SelectedFoodInfo';
+import { calculateNewNutrients } from '../utils/calendar/calculateNewNutrient';
+
+interface FoodTagMeta {
+  year: number;
+  month: number;
+  day: number;
+  userId: string | undefined;
+}
+
+// 캘린더 조회 액션들
+export async function getCalendarMonth({
+  year,
+  month,
+  userId,
+}: Omit<FoodTagMeta, 'day'>): Promise<Tables<'calendars'>[] | null> {
+  try {
+    const supabase = createClient();
+    const { data } = await supabase
+      .from('calendars')
+      .select()
+      .eq('user_id', userId)
+      .eq('year', year)
+      .eq('month', month);
+
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+export async function getCalendarDate({ year, month, day, userId }: FoodTagMeta): Promise<Tables<'calendars'>> {
+  try {
+    const supabase = createClient();
+    const { data } = await supabase
+      .from('calendars')
+      .select()
+      .eq('user_id', userId)
+      .eq('year', year)
+      .eq('month', month)
+      .eq('day', day)
+      .single();
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+export async function getFoodTags({
+  year,
+  month,
+  day,
+  userId,
+}: FoodTagMeta): Promise<Tables<'consumed_foods'>[] | null> {
+  try {
+    const supabase = createClient();
+
+    const { id } = await getCalendarDate({ year, month, day, userId });
+    const { data, error } = await supabase.from('consumed_foods').select().eq('calendar_id', id);
+    if (error) console.error(error);
+
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function getFoodTagById(id: string): Promise<Tables<'consumed_foods'>> {
+  const supabase = createClient();
+
+  const { data, error } = await supabase.from('consumed_foods').select().eq('id', id).single();
+  if (error) console.error('supabase error!', error);
+
+  return data;
+}
+
+// 캘린더 생성 액션들
+interface CalendarRowParams extends FoodTagMeta {
+  totalCalories?: number;
+  totalNutritions?: NutrientsJson;
+}
+
+export async function createCalendarRow({ userId, year, month, day }: CalendarRowParams): Promise<Tables<'calendars'>> {
+  try {
+    const supabase = createClient();
+
+    const { data } = await supabase
+      .from('calendars')
+      .insert({
+        user_id: userId,
+        year,
+        month,
+        day,
+      })
+      .select()
+      .single();
+    return data;
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+interface CreateConsumedFoodsParams {
+  calendarId: string;
+  name: string;
+  calorie: number;
+  nutritions: NutrientsJson;
+  servingSize: string;
+  amount: number;
+}
+
+export async function createConsumedFoods({
+  calendarId,
+  name,
+  calorie,
+  nutritions,
+  servingSize,
+  amount,
+}: CreateConsumedFoodsParams) {
+  try {
+    const supabase = createClient();
+    await supabase
+      .from('consumed_foods')
+      .insert({ calendar_id: calendarId, name, calorie, nutritions, serving_size: servingSize, amount });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+// 캘린더 업데이트 액션들
+interface UpdateCalendarParams extends FoodTagMeta {
+  newTotalCalories: number | null;
+  newNutrientInfo: NutrientsJson | null;
+}
+
+export async function updateCalendarNutrientInfo({
+  year,
+  month,
+  day,
+  userId,
+  newTotalCalories,
+  newNutrientInfo,
+}: UpdateCalendarParams) {
+  try {
+    const supabase = createClient();
+    await supabase
+      .from('calendars')
+      .update({ total_calories: newTotalCalories, total_nutritions: newNutrientInfo })
+      .eq('user_id', userId)
+      .eq('year', year)
+      .eq('month', month)
+      .eq('day', day);
+  } catch (error) {
+    throw console.error('supabase calendar update error!', error);
+  }
+}
+
+// 캘린더 삭제 액션들
+interface DeleteCalendarRowParams {
+  userId: string;
+  year: number;
+  month: number;
+  day: number;
+}
+
+export async function deleteCalendarRow({ userId, year, month, day }: DeleteCalendarRowParams) {
+  try {
+    const supabase = createClient();
+    const { id: calendarId } = await getCalendarDate({ userId, year, month, day });
+    await supabase.from('calendars').delete().eq('id', calendarId);
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+interface DeleteFoodTagParams {
+  tagId: string;
+}
+
+export async function deleteFoodTagData({ tagId }: DeleteFoodTagParams) {
+  try {
+    const supabase = createClient();
+    await supabase.from('consumed_foods').delete().eq('id', tagId);
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+// 복합 액션들
+interface DeleteTagAndUpdateCalendarParams extends UpdateCalendarParams {
+  tagId: string;
+}
+
+export async function deleteTagAndUpdateCalendar({
+  year,
+  month,
+  day,
+  userId,
+  tagId,
+  newTotalCalories,
+  newNutrientInfo,
+}: DeleteTagAndUpdateCalendarParams) {
+  try {
+    // calendar에 바뀐 total nutrition과 total carlories를 업데이트한다
+    await updateCalendarNutrientInfo({ year, month, day, userId, newTotalCalories, newNutrientInfo });
+    // consumed_foods에서 tag를 지운다
+    await deleteFoodTagData({ tagId });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+interface createTagAndUpdateParams {
+  userId: string | undefined;
+  foodTagData: FoodTagDataType;
+  amount: number;
+}
+
+export async function createTagAndUpdateCalendar({ userId, foodTagData, amount }: createTagAndUpdateParams) {
+  try {
+    //기존 정보를 받아와 새 정보를 넣어서 영양 정보를 계산한다
+    const { year, month, day, name, calorie, nutritions, servingSize } = foodTagData;
+    const {
+      id: calendarId,
+      total_calories: totalCalories,
+      total_nutritions: totalNutritions,
+    } = await getCalendarDate({
+      year,
+      month,
+      day,
+      userId,
+    });
+    const { calculatedCalories: newTotalCalories, calculatedNutrients: newNutrientInfo } = calculateNewNutrients({
+      totalCalories,
+      totalNutritions: totalNutritions as NutrientsJson,
+      nutritions,
+      calorie,
+      consumedAmount: amount,
+      mode: 'update',
+    });
+
+    // calendar에 바뀐 total nutrition과 total carlories를 업데이트한다
+    await updateCalendarNutrientInfo({ year, month, day, userId, newTotalCalories, newNutrientInfo });
+
+    // consumed_foods에서 tag를 생성한다
+    await createConsumedFoods({
+      calendarId,
+      name,
+      calorie,
+      nutritions,
+      servingSize,
+      amount,
+    });
+  } catch (error) {
+    throw new Error(`${error}`);
+  }
+}
+
+interface CreateFirstTag {
+  year: number;
+  month: number;
+  day: number;
+  userId: string;
+  foodTagData: FoodTagDataType;
+  amount: number;
+}
+
+export async function createFirstTag({ year, month, day, userId, foodTagData, amount }: CreateFirstTag) {
+  //캘린더 생성
+  await createCalendarRow({ userId, year, month, day });
+  //태그 추가
+  await createTagAndUpdateCalendar({
+    userId,
+    foodTagData,
+    amount,
+  });
+}
